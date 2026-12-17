@@ -21,6 +21,7 @@ P = ParamSpec("P")
 R = TypeVar("R")
 
 LOGGER = logging.getLogger("budget_app")
+LOGGER.addHandler(logging.NullHandler())  # 로그 설정 전에 남긴 기록이 화면으로 새지 않게 한다
 
 
 def print_error(message: str, hint: str = "", *, file=None) -> None:
@@ -106,6 +107,7 @@ def close_log_handlers() -> None:
     for handler in list(LOGGER.handlers):
         LOGGER.removeHandler(handler)
         handler.close()
+    LOGGER.addHandler(logging.NullHandler())
 
 
 def configure_logging(log_path, verbose: bool = False) -> None:
